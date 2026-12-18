@@ -27,6 +27,15 @@ const en = JSON.parse(fs.readFileSync(path.join(pkgRoot, 'locale/en.json'), 'utf
 check('locale zh meta', typeof zh.meta?.title === 'string' && typeof zh.meta?.description === 'string')
 check('locale en meta', typeof en.meta?.title === 'string' && typeof en.meta?.description === 'string')
 check('icon size <= 256KiB', fs.statSync(path.join(pkgRoot, 'icon.svg')).size <= 256 * 1024)
+const detailShape = (rel) => {
+  const text = fs.readFileSync(path.join(pkgRoot, rel), 'utf8').trim().split(/\r?\n/)
+  return text.length === 1 && /^!\[[^\]]*\]\(preview\.svg\)$/.test(text[0])
+}
+check('file docs/DETAIL.zh.md', fs.existsSync(path.join(pkgRoot, 'docs/DETAIL.zh.md')))
+check('detail page is one image line (en)', detailShape('docs/DETAIL.md'))
+check('detail page is one image line (zh)', detailShape('docs/DETAIL.zh.md'))
+check('locale detail paths resolve', [zh, en].every((l) => typeof l.meta?.detail === 'string' && fs.existsSync(path.join(pkgRoot, l.meta.detail))), String(zh.meta?.detail) + ' / ' + String(en.meta?.detail))
+check('preview svg carries no text nodes', !/<text|foreignObject|<script|@import/i.test(fs.readFileSync(path.join(pkgRoot, 'docs/preview.svg'), 'utf8')))
 
 const loaded = loadManifest(root)
 check('memory root initialized', loaded.ok, loaded.ok ? root : loaded.message)

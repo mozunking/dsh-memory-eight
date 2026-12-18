@@ -73,7 +73,9 @@ scripts/init.mjs         create an eight-library memory root
 scripts/verify.mjs       delivery self-check (writes 自检/结果.json, gitignored)
 scripts/make-index.mjs   generate index.json for a DSH market index
 locale/{zh,en}.json      title, description, detail path for Plugin Manager
-docs/DETAIL.md           long description page (one feature image)
+docs/DETAIL.md           detail page for Plugin Manager (one feature image)
+docs/DETAIL.zh.md      Chinese detail page (chosen by locale/zh.json meta.detail)
+docs/preview.svg       the feature image used by both detail pages
 icon.svg                 bundle icon
 index.json               DSH market index for this repository
 ```
@@ -81,6 +83,13 @@ index.json               DSH market index for this repository
 ## 中文速览
 
 给 DeepSeek Harness 用的长期记忆插件：把一个纯文本目录变成「三层八库」——常驻层（`记忆库/MEMORY.md` 注入系统提示）、检索层（`memory_search` 全文扫描）、明细层（`memory_overview` 与 `memory_read`），外加 `/memory` 命令。八库就是记忆根下的八个目录，集合由 `manifest.json` 描述，改名增删不必动代码。运行期全程只读、零第三方依赖、不联网；初始化跑 `node scripts/init.mjs`。
+
+## FAQ
+
+- **How is this different from DSH's own memory?** DSH keeps session history and workspace instructions; this bundle keeps the plain-text long-term memory you edit yourself, across sessions.
+- **Can I use fewer than eight libraries?** Yes — edit `manifest.json` in the memory root; the map, search, and reads follow it.
+- **Switching memory roots?** Change the bundle's `root` config (or set `DSH_MEMORY_EIGHT_ROOT`); no reinstall needed.
+- **What happens when I disable it?** The resident section, the three tools, and `/memory` disappear. Files in the memory root are untouched.
 
 ## License
 
