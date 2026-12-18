@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { execFileSync } from 'node:child_process'
 import { loadManifest, selectCollections, collectTextFiles, resolveRoot } from '../lib/store.js'
 import * as plugin from '../index.js'
 
@@ -36,6 +37,13 @@ check('detail page is one image line (en)', detailShape('docs/DETAIL.md'))
 check('detail page is one image line (zh)', detailShape('docs/DETAIL.zh.md'))
 check('locale detail paths resolve', [zh, en].every((l) => typeof l.meta?.detail === 'string' && fs.existsSync(path.join(pkgRoot, l.meta.detail))), String(zh.meta?.detail) + ' / ' + String(en.meta?.detail))
 check('preview svg carries no text nodes', !/<text|foreignObject|<script|@import/i.test(fs.readFileSync(path.join(pkgRoot, 'docs/preview.svg'), 'utf8')))
+if (fs.existsSync(path.join(pkgRoot, '.git'))) {
+  const tracked = new Set(execFileSync('git', ['ls-files'], { cwd: pkgRoot, encoding: 'utf8' }).trim().split('\n'))
+  const declared = [zh.meta?.detail, en.meta?.detail].filter(Boolean)
+  check('declared detail docs are committed', declared.every((d) => tracked.has(d)), declared.filter((d) => !tracked.has(d)).join(','))
+  const shipped = ['index.js', 'lib/store.js', 'package.json', 'README.md', 'LICENSE', 'icon.svg', 'cordis.patch.yml', 'docs/DETAIL.md', 'docs/DETAIL.zh.md', 'docs/preview.svg', 'locale/zh.json', 'locale/en.json', 'scripts/init.mjs', 'scripts/verify.mjs', 'scripts/make-index.mjs', 'tests/store.test.mjs', 'index.json']
+  check('every shipped file is committed', shipped.every((f) => tracked.has(f)), shipped.filter((f) => !tracked.has(f)).join(','))
+}
 
 const loaded = loadManifest(root)
 check('memory root initialized', loaded.ok, loaded.ok ? root : loaded.message)
