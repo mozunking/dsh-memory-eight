@@ -24,7 +24,7 @@ UI metadata ships in both English and Chinese under `locale/`; `scripts/init.mjs
 
 1. **From a market index**: Settings → Plugins → add the index address `git+https://github.com/mozunking/dsh-memory-eight.git`, then install **Eight-library memory** from Discover.
 2. **From an install spec** (commit-pinned, no index required):
-   `dsh-memory-eight@git+https://github.com/mozunking/dsh-memory-eight.git#PINNED_SHA`
+   `dsh-memory-eight@git+https://github.com/mozunking/dsh-memory-eight.git#afb348e66876d2b22cf5bf1c689275fcc3e7bda5`
    Regenerate after a release with `node scripts/make-index.mjs --commit=<40-sha>` — it prints this spec.
 3. **From a checkout**: add the folder to your profile's `dependencies` as a `link:` path and list it in `bundles`.
 
