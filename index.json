@@ -79,11 +79,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1797580444,
+          "publishTimestamp": 1797580901,
           "source": {
             "type": "git",
             "url": "https://github.com/mozunking/dsh-memory-eight",
-            "commit": "5f379ea53fe770804818a29727a75d4c9654f34b"
+            "commit": "9bd5e8b2d21e75eb70a1cc6f1b3832ad3bb488ed"
           },
           "engines": {
             "dsh": "^0.3.0-rc.2"
