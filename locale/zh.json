@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "三层八库记忆",
+    "description": "把一个纯文本目录变成智能体的长期记忆：每个会话把记忆根里的 记忆库/MEMORY.md 作为常驻层注入系统提示；注册三个只读工具 memory_overview（八库地图）、memory_search（全文检索）、memory_read（按相对路径读整份文件）；并提供 /memory 命令（status / search / read / help）。八库就是记忆根下的八个目录，集合由记忆根的 manifest.json 描述，可增删改名。记忆根默认 $DSH_HOME/memory，可在插件 config 里改 root，或用 residentFiles 追加常驻文件。运行期只读、零第三方依赖、不联网、不读记忆根之外的目录。首次使用先在插件目录运行 node scripts/init.mjs 建立八库骨架；未初始化时工具会返回初始化提示。关闭插件后，常驻注入、三个工具与 /memory 一并消失，记忆根文件不受影响。",
+    "detail": "docs/DETAIL.md"
+  }
+}

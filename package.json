@@ -1,0 +1,61 @@
+{
+  "name": "dsh-memory-eight",
+  "version": "0.1.0",
+  "description": "Three-tier, eight-library memory for DeepSeek Harness: injects a resident MEMORY.md into the system prompt and registers memory_overview / memory_search / memory_read plus the /memory command.",
+  "type": "module",
+  "main": "index.js",
+  "license": "MIT",
+  "author": {
+    "name": "mozunking",
+    "url": "https://github.com/mozunking"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mozunking/dsh-memory-eight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mozunking/dsh-memory-eight/issues"
+  },
+  "homepage": "https://github.com/mozunking/dsh-memory-eight#readme",
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "dsh-plugin",
+    "memory",
+    "agent-memory",
+    "knowledge-base"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "cordis.patch.yml",
+    "locale/",
+    "icon.svg",
+    "docs/",
+    "scripts/init.mjs",
+    "scripts/verify.mjs",
+    "scripts/make-index.mjs",
+    "tests/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "init": "node scripts/init.mjs",
+    "verify": "node scripts/verify.mjs",
+    "market:index": "node scripts/make-index.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

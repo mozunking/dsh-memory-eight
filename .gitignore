@@ -1,0 +1,6 @@
+node_modules/
+自检/
+package/
+*.tgz
+.DS_Store
+*.log

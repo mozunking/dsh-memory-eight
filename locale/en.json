@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Eight-Library Memory",
+    "description": "Turns a folder of plain Markdown into the agent's long-term memory. Each session injects 记忆库/MEMORY.md from the memory root as a resident system-prompt section, registers three read-only tools — memory_overview (library map), memory_search (full-text search), memory_read (one file by path) — and adds /memory (status, search, read, help). The eight libraries are eight directories described by the root's manifest.json, so renaming or adding one is a data edit, not a code change. Root defaults to $DSH_HOME/memory; override with the root config and append resident files with residentFiles. Read-only, zero dependencies, no network, never reads outside the root. Run node scripts/init.mjs once to create the skeleton. Disabling the plugin removes the section, tools and command; your files stay untouched.",
+    "detail": "docs/DETAIL.md"
+  }
+}

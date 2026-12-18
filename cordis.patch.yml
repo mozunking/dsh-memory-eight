@@ -1,0 +1,5 @@
+# dsh-memory-eight bundle：插入一个 Host 插件行。
+# 插件只读 $DSH_HOME/memory（默认值）；要换根，给 config 加 root。
+- insert:
+    - id: memory-eight
+      name: dsh-memory-eight
